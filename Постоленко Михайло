@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Місто Майбутнього — Постоленко Михайло</title>
+  <style>
+    /* ========== БАЗОВІ СТИЛІ ========== */
+    :root{
+      --bg:#030313; /* темний фон */
+      --glass: rgba(255,255,255,0.04);
+      --accent1: #00f0ff; /* бірюзово-неоновий */
+      --accent2: #ff2d95; /* неоново-рожевий */
+      --muted: #9aa0b1;
+      --card-radius: 14px;
+      --max-width: 1100px;
+      --ff-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0; font-family:var(--ff-sans); background: radial-gradient(1200px 400px at 10% 10%, rgba(0,240,255,0.06), transparent),
+        linear-gradient(180deg, #04040a 0%, #071028 60%);
+      color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.45; padding-bottom:60px;
+    }
+    .container{max-width:var(--max-width); margin:0 auto; padding:24px;}
+
+    /* ========== HEADER & NAV ========== */
+    header{position:sticky; top:12px; z-index:40;}
+    nav{display:flex; align-items:center; justify-content:space-between; gap:16px; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:10px 16px; border-radius:18px; backdrop-filter: blur(6px); box-shadow: 0 6px 18px rgba(2,6,23,0.6);} 
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{width:44px; height:44px; border-radius:10px; background:linear-gradient(135deg,var(--accent1),var(--accent2)); box-shadow:0 6px 20px rgba(0,240,255,0.08); display:flex; align-items:center; justify-content:center; font-weight:700;}
+    .brand h1{font-size:16px;margin:0}
+
+    .menu{display:flex; gap:10px; align-items:center}
+    .menu a{padding:8px 12px; border-radius:10px; text-decoration:none; color:var(--muted); font-weight:600; transition: all .18s ease;}
+    .menu a:hover{color:var(--bg); background:linear-gradient(90deg,var(--accent1),var(--accent2)); transform:translateY(-3px); box-shadow:0 8px 30px rgba(0,0,0,0.5);} 
+
+    /* mobile menu button */
+    .hamburger{display:none; background:transparent; border:0; color:var(--muted); font-weight:700}
+
+    /* ========== HERO ========== */
+    .hero{display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center; padding:42px 24px; margin-top:18px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:28px; border-radius:20px; box-shadow:0 10px 40px rgba(2,6,23,0.6); position:relative; overflow:hidden}
+    .hero h2{margin:0 0 10px 0; font-size:28px}
+    .lead{color:var(--muted); margin-bottom:18px}
+    .cta{display:inline-block; padding:12px 18px; border-radius:12px; font-weight:700; text-decoration:none; background:linear-gradient(90deg,var(--accent1),var(--accent2)); color:#030313; box-shadow: 0 8px 30px rgba(255,45,149,0.08); transition: transform .18s ease}
+    .cta:hover{transform:translateY(-4px) scale(1.02)}
+
+    /* neon glow accent lines */
+    .neon-lines{position:absolute; inset:auto -40px -40px auto; width:280px; height:280px; background:radial-gradient(circle at 20% 20%, rgba(0,240,255,0.12), transparent 20%), radial-gradient(circle at 80% 80%, rgba(255,45,149,0.08), transparent 20%); filter:blur(18px); pointer-events:none}
+
+    /* ========== MAIN SECTIONS ========== */
+    main{margin-top:22px}
+    section{margin:24px 0; padding:20px; border-radius:14px; background:var(--glass);}
+    section h3{margin-top:0}
+    .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+    .card{padding:14px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);}
+
+    /* gallery */
+    .gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+    figure{margin:0; border-radius:10px; overflow:hidden; background:#081022}
+    figure img{width:100%; height:160px; object-fit:cover; display:block}
+    figcaption{font-size:12px; padding:8px; color:var(--muted);}
+
+    /* interactive */
+    .interactive{display:flex; gap:12px; flex-wrap:wrap}
+    .controls{display:flex; gap:8px; flex-wrap:wrap}
+    .btn{padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:var(--muted); cursor:pointer; font-weight:700; transition:all .14s ease}
+    .btn:hover{transform:translateY(-3px); color:white; box-shadow:0 8px 30px rgba(0,0,0,0.6);}
+    .active{background:linear-gradient(90deg,var(--accent1),var(--accent2)); color:#030313}
+    .display{flex:1; min-height:160px; border-radius:12px; padding:12px; background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);}
+
+    /* footer */
+    footer{margin-top:34px; color:var(--muted); font-size:13px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .menu{display:none}
+      .hamburger{display:inline-block}
+    }
+    @media (max-width:420px){
+      .gallery{grid-template-columns:1fr}
+      .hero h2{font-size:22px}
+      header{padding:6px}
+    }
+
+    /* small accent underline animation for section titles */
+    h3{position:relative}
+    h3::after{content:''; position:absolute; left:0; bottom:-8px; width:60px; height:4px; border-radius:6px; background:linear-gradient(90deg,var(--accent1),var(--accent2)); box-shadow:0 6px 18px rgba(0,240,255,0.08);}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <nav>
+        <div class="brand">
+          <div class="logo">PM</div>
+          <div>
+            <h1>Місто Майбутнього</h1>
+            <div style="font-size:12px;color:var(--muted)">Автор: Постоленко Михайло</div>
+          </div>
+        </div>
+
+        <div class="menu">
+          <a href="#transport">Транспорт</a>
+          <a href="#architecture">Архітектура</a>
+          <a href="#ecology">Екологія</a>
+          <a href="#gallery">Галерея</a>
+          <a href="#interactive">Інтерактив</a>
+          <a href="#ai">Як я використовував ШІ</a>
+        </div>
+        <button class="hamburger" aria-label="menu">☰</button>
+      </nav>
+    </header>
+
+    <section class="hero-card hero">
+      <div>
+        <h2>Місто майбутнього — неонова утопія та розумна інфраструктура</h2>
+        <p class="lead">На цій одній сторінці — моє бачення транспорту, архітектури та екології в 2040-х: швидко, компактно, екологічно — з неоновим стилем.</p>
+        <a class="cta" href="#interactive">Переглянути інтерактив</a>
+        <p style="margin-top:12px;color:var(--muted);font-size:13px">Два акцентні кольори: <strong style="color:var(--accent1)">бірюзовий</strong> і <strong style="color:var(--accent2)">рожевий</strong>.</p>
+      </div>
+      <div class="neon-lines"></div>
+    </section>
+
+    <main>
+      <section id="transport" aria-labelledby="transport-title">
+        <h3 id="transport-title">Транспорт</h3>
+        <div class="grid">
+          <div class="card">
+            <h4>Вертикальні транзитні коридори</h4>
+            <p class="muted">Гібридні магістралі, де безпілотні модулі плавно поєднуються з пішохідними рівнями — скорочують час у дорозі та звільняють поверхні для зелених зон.</p>
+            <ul>
+              <li>Модульний громадський транспорт — на вимогу</li>
+              <li>Енергетично-нейтральні станції з акумуляцією</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Особистий транспорт</h4>
+            <p class="muted">Легкі електричні подушки і мікромобілі, що заряджаються від дороги. Мережа зарядних плиток під тротуаром.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" aria-labelledby="architecture-title">
+        <h3 id="architecture-title">Архітектура</h3>
+        <div class="grid">
+          <div class="card">
+            <h4>Плаваючі та вертикальні сади</h4>
+            <p>Будівлі — як живі організми: вертикальні ферми, фасади з фотокаталітичним шаром, що очищує повітря.</p>
+          </div>
+          <div class="card">
+            <h4>Модульність і реконфігурованість</h4>
+            <p>Простори, які змінюють функцію залежно від часу доби — від ринку вдень до громадського амфітеатру вночі.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="ecology" aria-labelledby="ecology-title">
+        <h3 id="ecology-title">Екологія</h3>
+        <div class="grid">
+          <div class="card">
+            <h4>Кільця покриття природи</h4>
+            <p>Мережа «зелених кілець» навколо районів — місця для фільтрації води, біорізноманіття та відпочинку.</p>
+          </div>
+          <div class="card">
+            <h4>Децентралізовані енергетичні вузли</h4>
+            <p>Мікромережі з сонячними панелями, накопичувачами та водневими вузлами, що працюють разом для стабільності.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" aria-labelledby="gallery-title">
+        <h3 id="gallery-title">Міні-галерея</h3>
+        <div class="gallery" role="list">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=800&q=60" alt="Неоновий міський пейзаж з мостом" />
+            <figcaption>Неоновий пейзаж — фото: Unsplash / приклад</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=800&q=60" alt="Вертикальні сади на фасаді будівлі" />
+            <figcaption>Вертикальні сади — фото: Unsplash / приклад</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=800&q=60" alt="Електричний громадський транспорт у місті" />
+            <figcaption>Електротранспорт — фото: Unsplash / приклад</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1553532431-7a19a1f5f5a0?auto=format&fit=crop&w=800&q=60" alt="Місце відпочинку в міських зелених кільцях" />
+            <figcaption>Зелені кільця — фото: Unsplash / приклад</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="interactive" aria-labelledby="interactive-title">
+        <h3 id="interactive-title">Інтерактив — оберіть режим транспорту</h3>
+        <p class="muted">Натисніть кнопки, щоб побачити короткий візуальний сценарій та поради.</p>
+        <div class="interactive">
+          <div class="controls" role="toolbar" aria-label="Контролери транспорту">
+            <button class="btn active" data-mode="maglev">Маглев-коридор</button>
+            <button class="btn" data-mode="drone">Дрони-пасажири</button>
+            <button class="btn" data-mode="micro">Мікромобілі</button>
+            <button class="btn" data-mode="ped">Пішохідні коридори</button>
+          </div>
+
+          <div class="display" id="display">
+            <h4 id="disp-title">Маглев-коридор</h4>
+            <p id="disp-text">Швидкісний безшумний коридор, що поєднує міські вузли — низьке споживання, висока щільність перевезень.</p>
+            <img id="disp-img" src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1200&q=60" alt="Маглев" style="width:100%;height:180px;object-fit:cover;margin-top:10px;border-radius:8px;">
+          </div>
+        </div>
+      </section>
+
+      <section id="ai" aria-labelledby="ai-title">
+        <h3 id="ai-title">Як я використовував ШІ</h3>
+        <p class="muted">Нижче наведений промт (запит), який я використав для генерування контенту та стилю сторінки. Ви можете редагувати його за потреби:</p>
+        <pre style="white-space:pre-wrap;padding:12px;border-radius:10px;background:#020617;color:#cfeffd;">Промт (запит до ШІ):
+"Створи односторінковий HTML-шаблон для проєкту 'Місто майбутнього' українською мовою.
+Головні секції: Hero, навігація-якорі, три змістові секції (транспорт, архітектура, екологія), міні-галерея з 3–4 зображеннями, інтерактивна секція на JS
